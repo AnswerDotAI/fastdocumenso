@@ -59,6 +59,7 @@ def update_spec(
     out = Path(out) if out else get_config().lib_path/'_spec.py'
     raw = httpx.get(url, follow_redirects=True).raise_for_status().json()
     parser = SpecParser.from_openapi(dict2obj(raw))
-    parser.ops = [replace(o, file_params=[_FILE_OPS[o.name]]) if o.name in _FILE_OPS else o for o in parser.ops]
+    parser.ops = [replace(o, file_params=[fp := _FILE_OPS[o.name]], body_params=[p for p in o.body_params if p != fp])
+                  if o.name in _FILE_OPS else o for o in parser.ops]
     parser.save(out)
     return f"Saved {len(parser.ops)} ops to {out}"
