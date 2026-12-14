@@ -23,9 +23,8 @@ from fastcore.utils import *
 from fastcore.script import call_parse
 from fastspec.spec import SpecParser
 from fastspec.oapi import OpenAPIClient
-from nbdev.config import get_config
 
-from ._spec import spec as _spec
+from . import _spec
 
 # %% ../nbs/00_core.ipynb #c5b30ee7
 def _encode_form(d):
@@ -38,7 +37,7 @@ def documenso_client(
     base_url:str|None=None, # defaults to $DOCUMENSO_API_URL or the documenso.com cloud
 )->OpenAPIClient:           # groups as attributes, ops as awaitable methods
     "Async Documenso v2 API client"
-    spec = SpecParser.from_dict(_spec)
+    spec = SpecParser.from_dict(_spec.spec)
     spec.base_url = base_url or os.environ.get('DOCUMENSO_API_URL', spec.base_url)
     return OpenAPIClient(spec, headers={'Authorization': api_key or os.environ['DOCUMENSO_API_KEY']}, form_encoder=_encode_form)
 
@@ -56,7 +55,7 @@ def update_spec(
     out:str=None, # Output path; defaults to `_spec.py` in the package
 ):
     "Regenerate `_spec.py` from the Documenso OpenAPI spec"
-    out = Path(out) if out else get_config().lib_path/'_spec.py'
+    out = Path(out) if out else Path(_spec.__file__)
     raw = httpx.get(url, follow_redirects=True).raise_for_status().json()
     parser = SpecParser.from_openapi(dict2obj(raw))
     parser.ops = [replace(o, file_params=[fp := _FILE_OPS[o.name]], body_params=[p for p in o.body_params if p != fp])
