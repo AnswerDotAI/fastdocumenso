@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
 ]
-dependencies = ["fastcore", "fastspec>=0.2.11", "httpx", "nbdev>=3", "pyskills>=0.0.27"]
+dependencies = ["fastcore", "fastspec>=0.2.11", "httpx", "pyskills>=0.0.27"]
 
 [project.urls]
 Repository = "https://github.com/AnswerDotAI/fastdocumenso"
