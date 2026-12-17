@@ -62,7 +62,7 @@ signed = await documenso.envelope.envelope_item_download(envelope_item_id=item_i
 
 - `envelope_distribute`: sends real emails immediately; no `status` key in return; capture result in its own cell before inspecting    /cell error discards variables while the network call already went through
 - `envelope_create`: returns `{'id': ...}` only; call `envelope_get` for item ids, recipients, fields, status, `team['url']`
-- `delegatedDocumentOwner`: before `envelope_create`, ask for the user's Documenso team email (unless already known) to delegate ownership; requires *Delegate Document Ownership* enabled in team settings, else silently ignored; if omitted, the API key's account owns the envelope
+- `delegatedDocumentOwner`: before `envelope_create`, ask for the user's Documenso account email (unless already known) to delegate ownership; requires team membership and *Delegate Document Ownership* in team settings, else silently ignored; if omitted, the API key's account owns the envelope
 - multipart uploads (`envelope_create`, `envelope_item_create_many`): `payload` is a plain dict (JSON-encoded by client); `files` takes a `(filename, bytes, mimetype)` tuple, `Path`, or a list of them; for inline fields on multi-file envelopes, set `identifier` to the 0-based file index or exact filename
 - field coordinates (`positionX`, `positionY`, `width`, `height`): page percentages, origin top-left
 - `signingOrder`: cosmetic; all recipients are emailed at distribute time; check audit logs for opens and completions
